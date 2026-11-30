@@ -9,6 +9,8 @@ Vagrant.configure("2") do |config|
     
     # Ansible Controller
     config.vm.define "docker_host" do |docker_host|
+       config.vm.box = "bento/ubuntu-24.04"
+       config.vm.box_architecture = "amd64"
 
        # note local box defined in another project
        docker_host.vm.box = "bento/ubuntu-24.04"
