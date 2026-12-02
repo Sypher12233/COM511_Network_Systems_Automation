@@ -12,6 +12,7 @@
 * Variables from a `.env` file and mounting a host folder into the container (volumes)
 * Multi-container app: WordPress with a MariaDB database and a setup container (wordpress-cli)
 * Named volumes and a custom network with fixed IPs
+* Load balancing three WordPress containers behind NGINX, with NGINX handling HTTPS (TLS termination)
 
 ## Personal Notes and research following this session
 
@@ -21,6 +22,7 @@
 * Example 6-1: [docker-compose-examples/example6-1](../../../sessions/session6/docker-compose-examples/example6-1)
 * Example 6-2: [docker-compose-examples/example6-2](../../../sessions/session6/docker-compose-examples/example6-2)
 * Example 6-3: [docker-compose-examples/example6-3](../../../sessions/session6/docker-compose-examples/example6-3)
+* Example 6-4: [docker-compose-examples/example6-4](../../../sessions/session6/docker-compose-examples/example6-4)
 * Docker documentation: [Docker Compose](https://docs.docker.com/compose/)
 
 ### References for the commands and extra explanations
@@ -43,6 +45,9 @@
   * [WP-CLI `wp core install`](https://developer.wordpress.org/cli/commands/core/install/): the command the wordpress-cli container runs
   * [MariaDB official image](https://hub.docker.com/_/mariadb): supported architectures
   * [Multi-platform images](https://docs.docker.com/build/building/multi-platform/): how one image tag works on both amd64 and arm64
+* NGINX:
+  * [Using NGINX as a load balancer](https://nginx.org/en/docs/http/load_balancing.html): round robin, other methods and session persistence
+  * [`ssl_protocols`](https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_protocols): which TLS versions NGINX accepts
 * Security:
   * [OWASP: Testing for Account Enumeration and Guessable User Accounts](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account): why different login errors leak valid usernames
   * [WordPress hardening guide](https://developer.wordpress.org/advanced-administration/security/hardening/): securing a WordPress install
@@ -147,9 +152,33 @@
 
 ![Shell inside wordpress1](../images/w6-example6-3-wordpress1.png)
 
-### Still to do
+### Example 6-4: WordPress cluster behind an NGINX load balancer
 
-* Example 6-4: WordPress cluster behind an NGINX load balancer with HTTPS
+This was the first lab where I ran several copies of the same app with one entry point in front. Three WordPress containers share one database and one `wp_data` volume, and NGINX takes all the traffic on 80/443 and shares it between them.
+
+#### Containers sharing storage can clash
+
+* The first `docker compose up -d` failed for `wordpress1` with `mkdir ... wp_data/_data/wordpress: file exists`
+* All three containers started at once and tried to set up WordPress in the same volume. Running `up -d` again worked because the files were already there
+* What I took from this: sharing a volume is what keeps the copies identical, but the first start needs ordering (start one first, or `depends_on`)
+
+![Error on first start, then all six containers running](../images/w6-example6-4-wordpress.png)
+
+#### Seeing the load balancing happen
+
+* With `docker compose logs -f` open for nginx and all three WordPress containers, refreshing the page made the WordPress logs take turns, so round robin was working
+* NGINX logged my requests as `HTTP/2.0` but WordPress saw `HTTP/1.0`. That showed me HTTPS only goes as far as NGINX, and traffic inside the Docker network is plain HTTP. One place handles the certificate instead of every server
+* I stayed logged in while editing even though my requests hit different servers. That only works because sessions are in the shared database. If each server kept its own sessions, I'd need sticky sessions (the NGINX config comments mention this), which spread load less evenly
+
+![Logs from nginx and the three WordPress containers](../images/w6-example6-4-wordpress-logs.png)
+
+#### Working isn't the same as secure
+
+Reading the config after it worked, I found three things I'd fix before using it for real:
+
+* The WordPress containers are also published on 8011-8013, so anyone can skip NGINX and its HTTPS. Only the proxy should be reachable (`expose` instead of `ports`)
+* NGINX still accepts TLSv1 and 1.1, which are outdated
+* `/nginx_status` is open to anyone
 
 ## Summary of learning
 
@@ -164,3 +193,7 @@
 * Services find each other by name (`db:3306`), and `expose` keeps a port internal while `ports` publishes it to the host
 * Named volumes keep the WordPress files and database after `docker compose down`; `down -v` deletes them
 * A one-off setup container (`wordpress-cli`) can configure an app automatically and then exit
+* NGINX can sit in front of several containers, handle HTTPS once, and share requests between them with round robin
+* Round robin only works if sessions are stored somewhere shared (here the database), otherwise sticky sessions are needed
+* Containers sharing one volume can clash if they all try to write to it on first start
+* Publishing ports for every container defeats the point of a reverse proxy; only the proxy should be reachable from outside
