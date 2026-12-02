@@ -1,6 +1,6 @@
 # Example 6.4 Wordpress cluster with a load balancer
 
-This example builds upon Example 6.3 but in this case, we have a cluster of word press servers behind a lad balancer using NGINX.
+This example builds upon Example 6.3 but in this case, we have a cluster of word press servers behind a load balancer using NGINX.
 
 
 Often sites are made scalable and more resilient through load-balancing a number of servers. 
