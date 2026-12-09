@@ -75,11 +75,38 @@
 
 ![OpenNMS running after the memory change](../images/w7-memory-update-success.png)
 
-* `minion1` still shows as `unhealthy`. Need to check its logs (`docker compose logs minion1`)
+* `minion1` still showed as `unhealthy` at first
+
+#### Minion healthy
+
+* The Minion was unhealthy because it started before Horizon was ready and couldn't register with it yet. Once Horizon had finished starting, `docker compose ps` showed `database`, `horizon` and `minion1` all `healthy`, plus the 4 netsnmp containers up
+
+![All containers up, minion1 healthy](../images/w7-minion1-up.png)
+
+* The Minion is OpenNMS's remote collector. It sits in a remote network, polls the local devices over SNMP and forwards the results to the central Horizon server. For Sirius this would mean one Minion in each regional office reporting back to one Horizon at head office
+
+#### Checking the test servers can be reached
+
+* `docker compose exec horizon bash`, then `ping netsnmp_1_1`: Horizon reaches `172.20.0.101` on the `N000` network
+* `docker compose exec minion1 bash`, then `ping netsnmp_2_1`: the Minion reaches `172.20.2.101` on the `N001` network, 0% packet loss on both
+* The OpenNMS Node List only showed 2 nodes so far: `localhost` (Horizon monitoring itself) and `minion-01`. The netsnmp servers had not been discovered yet
+
+![Pinging netsnmp containers and the Node List](../images/w7-ping-netsnmp-node-list.png)
+
+#### Discovery
+
+* Admin > Discovery > Modify Configuration: added two include ranges, `172.20.0.1-172.20.0.254` and `172.20.2.1-172.20.2.254`, so OpenNMS scans both test subnets
+
+![Discovery include ranges](../images/w7-discovery-include-ranges.png)
+
+* After **Save and Restart Discovery**, checked the config file inside the container (`docker compose exec horizon bash`, `cd etc`, `cat discovery-configuration.xml`). Before saving it only had `127.0.0.1` (selfmonitor) and a commented-out example; now it has both `include-range` entries
+* This also shows the GUI is just editing an XML file, so the same config could be kept in git and mounted into the container instead of clicking through the UI
+
+![discovery-configuration.xml with the new ranges](../images/w7-discovery-config-xml.png)
 
 #### Still to do
 
-* Discovery of the test servers and looking at the nodes in OpenNMS
+* Check the netsnmp servers appear in the Node List once discovery has run
 * Website monitoring
 * Exercise 7.2: Semaphore UI with Ansible
 
@@ -93,3 +120,6 @@
 * The memory limits in a compose file don't help if Docker Desktop itself doesn't have that much memory to give
 * Java apps like OpenNMS need a lot more memory than the containers from sessions 5 and 6
 * A container can be running but still marked `unhealthy` if its health check fails
+* Start order matters: the Minion stays `unhealthy` until Horizon is up and it can register
+* A Minion lets one central OpenNMS monitor devices in other networks, which fits Sirius's regional offices
+* OpenNMS discovery is configured by IP ranges, and the web UI changes are stored in XML config files
