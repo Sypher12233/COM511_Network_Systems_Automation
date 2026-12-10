@@ -108,5 +108,5 @@ Vagrant.configure(2) do |config|
     # Shutdown the system
     shutdown -p now
 
-  SHELL.
+  SHELL
 end
