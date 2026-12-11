@@ -69,3 +69,7 @@ core-deploy/
 
 # used for shared ansible ssh keys
 .ssh-ansible
+
+# GNS3 router images
+*.image
+gns3-bins/
