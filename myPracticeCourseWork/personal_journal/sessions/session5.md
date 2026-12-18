@@ -22,7 +22,12 @@
 
 * Session notes: [Installing and using Docker Desktop](../../../sessions/session5/docs/InstalingAndUsingDockerDesktop.md)
 * Docker Desktop Learning center walkthrough: "How do I run a container?"
-* Docker sample app: [welcome-to-docker](https://github.com/docker/welcome-to-docker)
+
+### References for the commands and extra explanations
+
+* [welcome-to-docker](https://github.com/docker/welcome-to-docker): Docker's sample app used in the lab
+* [Dockerfile reference](https://docs.docker.com/reference/dockerfile/): `FROM`, `RUN`, `EXPOSE` and `CMD` used in my Dockerfile
+* [Build cache](https://docs.docker.com/build/cache/): why rebuilding the image was quick after the first time
 * PowerShell commands I used to create and edit the Dockerfile while also familiarizing myself with PowerShell's aliases:
   * `ni` (New-Item): create the file
   * `gc` (Get-Content): show the file contents

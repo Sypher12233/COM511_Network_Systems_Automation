@@ -15,8 +15,11 @@
 
 * The notes on [Session 3 Notes](../../../sessions/session3/vagrant-examples/example3-1/README.md) were very helpful in later steps of the lab.
 * I also kept going back to [session 1 Notes](../../../sessions/session1/docs/sessionNotes.md) to help me avoid the virtualbox and ubuntu version mismatches.
-* Notes on [Dnsmasq official page](https://dnsmasq.org/docs/setup.html) were also very helpful in understanding how to configure dnsmasq.
-* Got help understanding vagrant networking from [Vagrant Networking](https://developer.hashicorp.com/vagrant/docs/providers/virtualbox/networking).
+
+### References for the commands and extra explanations
+
+* [Dnsmasq setup](https://dnsmasq.org/docs/setup.html): how to configure dnsmasq for DHCP and DNS
+* [Vagrant VirtualBox networking](https://developer.hashicorp.com/vagrant/docs/providers/virtualbox/networking): host-only and internal networks used by the lab VMs
 
 
 ## Exercises and results

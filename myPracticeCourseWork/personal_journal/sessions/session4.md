@@ -15,12 +15,17 @@
 
 ## Personal Notes and research following this session
 *Which class sessions and personal research refers to technology in this proposal. Link to examples.*
-* Stack Overflow thread on Git CRLF/LF conversion: [CRLF/LF on Stack Overflow](https://stackoverflow.com/questions/1967370/git-replacing-lf-with-crlf)
-* Git documentation: [gitattributes](https://git-scm.com/docs/gitattributes)
-* GitHub guide on line endings across Windows, macOS and Linux: [Configuring Git to handle line endings](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings)
-* Git setting that converts LF to CRLF on Windows checkouts: [core.autocrlf](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreautocrlf)
-* Ubuntu documentation: [How to netboot the server installer on amd64](https://ubuntu.com/server/docs/how-to/installation/how-to-netboot-the-server-installer-on-amd64/): the installer's RAM disk downloads the whole ISO, so the client needs enough memory to hold it
-* Commands used to check the fix: [git check-attr](https://git-scm.com/docs/git-check-attr) and [git ls-files --eol](https://git-scm.com/docs/git-ls-files#Documentation/git-ls-files.txt---eol)
+
+### References for the commands and extra explanations
+
+* Line endings (CRLF/LF):
+  * [Git replacing LF with CRLF (Stack Overflow)](https://stackoverflow.com/questions/1967370/git-replacing-lf-with-crlf): why Windows checkouts broke the shell scripts
+  * [gitattributes](https://git-scm.com/docs/gitattributes): forcing `eol=lf` per file type
+  * [Configuring Git to handle line endings](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings): GitHub guide for Windows, macOS and Linux
+  * [core.autocrlf](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreautocrlf): the setting that converts LF to CRLF on Windows
+  * [`git check-attr`](https://git-scm.com/docs/git-check-attr) and [`git ls-files --eol`](https://git-scm.com/docs/git-ls-files#Documentation/git-ls-files.txt---eol): commands I used to check the fix
+* PXE:
+  * [How to netboot the server installer on amd64](https://ubuntu.com/server/docs/how-to/installation/how-to-netboot-the-server-installer-on-amd64/): the installer's RAM disk downloads the whole ISO, so the client needs enough memory to hold it
 
 ## Exercises and results
 *What exercises did you complete. What results. Screen shots and notes*

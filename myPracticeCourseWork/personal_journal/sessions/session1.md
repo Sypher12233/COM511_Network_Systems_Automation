@@ -16,17 +16,22 @@
 ## Personal Notes and research following this session
 *Which class sessions and personal research refers to technology in this proposal. Link to examples.*
 Research on vagrant using the official documentation pages.
-### Vagrant Resources
-* [Vagrant tutorial library](https://developer.hashicorp.com/tutorials/library?product=vagrant)
-* [vagrant boxes](https://developer.hashicorp.com/vagrant/docs/cli/box)
-* [vagrant setup project](https://developer.hashicorp.com/vagrant/tutorials/get-started/setup-project)
-### Github SSH
-[Generating and adding ssh keys to your account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+
+### References for the commands and extra explanations
+
+* Vagrant:
+  * [Vagrant tutorial library](https://developer.hashicorp.com/tutorials/library?product=vagrant): the official getting started tutorials
+  * [`vagrant box`](https://developer.hashicorp.com/vagrant/docs/cli/box): adding, listing and removing base boxes
+  * [Set up a Vagrant project](https://developer.hashicorp.com/vagrant/tutorials/get-started/setup-project): `vagrant init` and what goes in a Vagrantfile
+  * [Vagrant explained (video)](https://youtu.be/czMCO1w-xQU): short overview of why Vagrant is used
+* GitHub:
+  * [Generating and adding SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent): the key I use to push my fork
+  * [The August 17 outage and the work ahead](https://github.blog/news-insights/company-news/the-august-17-outage-and-the-work-ahead/): GitHub's own write-up of the outage below
+* Hardware:
+  * [Oracle VirtualBox 7.1 release notes](https://docs.oracle.com/en/virtualization/virtualbox/7.1/relnotes/relnotes-rn-features.html): x86_64 VMs are not supported on an Arm host, which is why my M1 Mac could not run the class VMs
 
 ### Virtual Machines and Vagrant
 VMs give us isolated environments where we can test operating systems and apps without worrying about damaging our own machine. Setting them up by hand needs disk space, network adapters, users and permissions, which is prone to human error. Vagrant puts all of this in one file, the Vagrantfile, so every machine built from it gets the same configuration.
-
-* Source: [Vagrant explained (video)](https://youtu.be/czMCO1w-xQU)
 
 ### GitHub Infrastructure Incident – 17 August 2026
 I researched [GitHub's major outage on 17 August 2026](https://github.blog/news-insights/company-news/the-august-17-outage-and-the-work-ahead/). A critical infrastructure component failed to scale when traffic reached a new peak, affecting GitHub Actions, APIs, authentication, Issues and Pull Requests. It showed me why scalability, monitoring, redundancy and automated recovery matter, and made me ask what backups protect a team that relies on one hosted repository.
