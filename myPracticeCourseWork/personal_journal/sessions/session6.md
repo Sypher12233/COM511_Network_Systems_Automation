@@ -180,6 +180,10 @@ Reading the config after it worked, I found three things I'd fix before using it
 * NGINX still accepts TLSv1 and 1.1, which are outdated
 * `/nginx_status` is open to anyone
 
+### Not completed
+
+* Exercise 6.2 (further examples from Docker's awesome-compose repository) was not completed in the time I had alongside other module work
+
 ## Summary of learning
 
 *What did you learn through these exercises*

@@ -113,7 +113,7 @@
 * `deployment.yaml` loads the app's environment variables from a ConfigMap called `app-config` (`envFrom: configMapRef`). I skipped `configmap.yaml`, so the ConfigMap didn't exist and Kubernetes refused to create the containers. The image was fine (it ran in Docker), so it was the setup around it that was missing
 * I learned the manifests depend on each other and the README lists them in order for a reason. Applying the whole folder with `kubectl apply -f .` would avoid missing one. The folder also has `kustomization.yaml`, which lists the files to apply together with `kubectl apply -k .`
 * This is like Docker Compose secrets in session 7: config is kept apart from the image, so the same image can run with different settings, but it has to be there before the container starts
-* Fix: `kubectl apply -f configmap.yaml`, after which the ReplicaSet should create the containers without needing anything else
+* Fix: `kubectl apply -f configmap.yaml`, after which the ReplicaSet should create the containers without needing anything else. I did not apply it in the lab, so the pods are not shown running
 
 ![Applying the manifests and pods stuck on CreateContainerConfigError](../images/w8-2-deploying-the-to-kubernets.png)
 

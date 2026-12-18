@@ -19,6 +19,7 @@
 * Git documentation: [gitattributes](https://git-scm.com/docs/gitattributes)
 * GitHub guide on line endings across Windows, macOS and Linux: [Configuring Git to handle line endings](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings)
 * Git setting that converts LF to CRLF on Windows checkouts: [core.autocrlf](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreautocrlf)
+* Ubuntu documentation: [How to netboot the server installer on amd64](https://ubuntu.com/server/docs/how-to/installation/how-to-netboot-the-server-installer-on-amd64/): the installer's RAM disk downloads the whole ISO, so the client needs enough memory to hold it
 * Commands used to check the fix: [git check-attr](https://git-scm.com/docs/git-check-attr) and [git ls-files --eol](https://git-scm.com/docs/git-ls-files#Documentation/git-ls-files.txt---eol)
 
 ## Exercises and results
@@ -79,6 +80,13 @@ Other ways to fix line endings include using `dos2unix` or `unix2dos` commands, 
 * Lowered the server VM's RAM and added 1 GB to the client VM, same result
 
 ![Client VM stopped](../images/w4-ram-issue.png)
+
+* My laptop has 8 GB of RAM, of which 5.83 GB is usable, so it cannot give the server and a client big enough for the ISO at the same time
+
+![Laptop RAM](../images/Screenshot%202026-10-15%20161426.png)
+
+* The menu also has an NFS install option, which was suggested as using less memory. I did not try it, so the client install was not completed
+* Because the client never finished installing, Exercise 4.2 (Ansible on the new machine) could not be done
 
 My conclusion: fixing the line endings was a prerequisite to getting the PXE server working, but the RAM issue was a separate problem that needed to be solved before the client could successfully boot and install, which I can't as my laptop lacks sufficient RAM.
 

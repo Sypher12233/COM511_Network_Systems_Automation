@@ -122,10 +122,9 @@ CMD ["apachectl", "-D", "FOREGROUND"]
 
 ![Both Apache containers in the browser](../images/w5-running-both-apache-containers.png)
 
-### Still to do
+### Not completed
 
-* Clean up the old containers (`docker container ps --all`, `docker rm`, `docker container prune`)
-* Exercise 5.2: install Docker on an Ubuntu VM with Vagrant and run the same `my-apache` image there, so I can compare running it in a VM vs on Docker Desktop
+* Exercise 5.2 (Docker on an Ubuntu VM built with Vagrant, running the same `my-apache` image) was not completed in the time I had alongside other module work, so I have not compared running it in a VM with Docker Desktop
 
 ## Summary of learning
 

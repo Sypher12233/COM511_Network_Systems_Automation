@@ -58,6 +58,8 @@ A road warrior is a single remote user, like a laptop at home or in a hotel, con
 * **The rest of the setup**, from the how-to: add a user with a TOTP secret and a user certificate, create the OpenVPN server instance (UDP 1194, a tunnel network such as `10.10.0.0/24`, the local network to give access to, and the TOTP server for authentication), add a WAN rule to allow UDP 1194 and a rule on the OpenVPN interface to allow traffic into the LAN, then use **Client Export** to give the user a ready-made config file
 * The Vagrantfile already forwards UDP 1194 from my PC to the box (`forwarded_port, guest: 1194`). I didn't understand why at first, but it is because the WAN sits behind VirtualBox NAT, so a client can only reach the OpenVPN port through that forward
 
+* I did not finish the rest of the setup (user certificate, OpenVPN server instance, firewall rules, client export and a test connection), so the VPN itself is not shown working
+
 #### Peer-to-peer (site-to-site) VPN
 
 * A site-to-site VPN joins two whole networks, for example a head office and a branch office, each with its own firewall. The tunnel is set up once between the two firewalls, and users on either side don't run any VPN software

@@ -58,6 +58,10 @@
 
 ![GNS3 working after running it as the vagrant user](../images/w10-gns3-running.png)
 
+#### Not completed
+
+* I did not build a router topology or open a router console, so no router is shown running
+
 ## Summary of learning
 
 *What did you learn through these exercises*

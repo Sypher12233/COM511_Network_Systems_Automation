@@ -5,6 +5,8 @@
 ## Topics covered
 *What topics were covered in this session*
 
+The class did not continue after Session 10, so there are no notes or exercises for this session.
+
 
 
 ## Personal Notes and research following this session

@@ -112,10 +112,10 @@
 
 ![discovery-configuration.xml with the new ranges](../images/w7-discovery-config-xml.png)
 
-#### Still to do
+#### Not completed
 
-* Check the netsnmp servers appear in the Node List once discovery has run
-* Website monitoring
+* The netsnmp servers had not appeared in the Node List when I finished the lab, so discovery of the test servers is not shown
+* Website monitoring was not set up
 
 ### Exercise 7.2: Semaphore UI with Ansible
 
@@ -157,7 +157,7 @@
 
 ![Apache installed on ubuntusd1](../images/w7-2-successful-installation-of-apache.png)
 
-* Still to check: `http://localhost:8084` for `almasd1`, to confirm the RHEL half of the role worked too
+* Not checked: `http://localhost:8084` for `almasd1`, so I have not confirmed the RHEL half of the role
 
 ## Summary of learning
 

@@ -54,6 +54,11 @@ And it would try to run the scripts from the vagrant file again.
 
 Yeah this gave me a lot of headaches, but I learned a lot about how vagrant works and how to troubleshoot issues with it.
 
+![GuestAdditions versions do not match](../images/vagrant%20boxes%20having%20issues.png)
+![Upgrading the packages inside the box](../images/manually%20upgrading%20the%20vagrant%20boxes.png)
+
+The first screenshot shows the cause: the GuestAdditions on my host (7.2.4) and in the box (7.0.10) did not match, so Vagrant tried to rebuild them.
+
 There was one more wierd issue I had, which was no matter which vm I would ssh into, it would always say `vagrant@vagrant:~$` and not the name of the vm I was ssh into.
 
 ### VMware networking issue (ubuntu_1 / ubuntu_2 got no IP)
@@ -63,10 +68,11 @@ There was one more wierd issue I had, which was no matter which vm I would ssh i
 - Found the controller and `ubuntu_bind` on `vmnet2`, but the clients on `vmnet3`, so they were on different networks and the DHCP broadcasts never reached dnsmasq.
 - Cause: the Vagrantfile gives the clients `ip: "0.0.0.0"`, and the `virtualbox__intnet` option is ignored by VMware. Vagrant chose the vmnet from the IP's subnet.
 - Fix: changed the client IPs to `192.168.100.50` and `.51` (same subnet as the controller), then reloaded them with `vagrant reload ubuntu_1 ubuntu_2 --provision`. The netplan provisioner still switches eth1 to DHCP, so the leases came from dnsmasq.
-- Also fixed a duplicate MAC in `hosts.ini`: the controller had `...A2` (same as ubuntu-1) instead of `...A1`.
+- Also fixed a duplicate MAC in `hosts.ini`: the controller had `...A2` (same as ubuntu-1) instead of `...A1`. I offered the fix to the module repository as [pull request 2](https://github.com/gallenc/COM511_Network_Systems_Automation/pull/2).
+
+### Not completed
+- Exercise 3.3 (BIND DNS server with Ansible) was not run in the time I had. I only read the BIND project for my report
  
-## Summary of learning
-*What did you learn through these exercises*
 ## Summary of learning
 *What did you learn through these exercises*
 
